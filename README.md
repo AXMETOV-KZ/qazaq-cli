@@ -25,7 +25,7 @@
 - **Git Integration** — commit, push, pull, diff, branch
 - **Package Management** — install packages (npm, pip, apt, brew)
 - **15 Slash Commands** — Kazakh-language commands in TUI
-- **10+ Providers** — OpenAI, OpenRouter, Groq, DeepSeek, Together, Mistral, xAI, Gemini, Ollama, Custom
+- **10+ Providers** — OpenAI, OpenRouter, Deftrouter, Groq, DeepSeek, Together, Mistral, xAI, Gemini, Ollama, Custom
 
 ## Installation
 
@@ -61,6 +61,7 @@ qazaq explain src/utils/
 |----------|---------|---------------|
 | **OpenAI** | `OPENAI_API_KEY` | `gpt-4o-mini` |
 | **OpenRouter** | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini` |
+| **Deftrouter** | `DEFTROUTER_API_KEY` | `gpt-6.3-astra` |
 | **Groq** | `GROQ_API_KEY` | `llama-3.3-70b-versatile` |
 | **DeepSeek** | `DEEPSEEK_API_KEY` | `deepseek-chat` |
 | **Together AI** | `TOGETHER_API_KEY` | `meta-llama/Llama-3.3-70B-Instruct-Turbo` |
@@ -154,6 +155,7 @@ qazaq
 | `QAZAQ_MODEL` | Default model name |
 | `OPENAI_API_KEY` | API key for OpenAI |
 | `OPENROUTER_API_KEY` | API key for OpenRouter |
+| `DEFTROUTER_API_KEY` | Dedicated key for Deftrouter. This preset uses provider-specific settings for the key and API root. Unset `QAZAQ_MODEL` to use its default model. |
 | `GROQ_API_KEY` | API key for Groq |
 | `DEEPSEEK_API_KEY` | API key for DeepSeek |
 | `TOGETHER_API_KEY` | API key for Together AI |
