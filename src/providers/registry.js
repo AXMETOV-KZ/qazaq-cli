@@ -15,6 +15,14 @@ export const PROVIDERS = {
 		envKey: 'OPENROUTER_API_KEY',
 		defaultModel: 'openai/gpt-4o-mini',
 	},
+	deftrouter: {
+		name: 'Deftrouter',
+		baseURL: 'https://api.deftrouter.com/v1',
+		envKey: 'DEFTROUTER_API_KEY',
+		defaultModel: 'gpt-6.3-astra',
+		scopedConfig: true,
+		staticModels: true,
+	},
 	groq: {
 		name: 'Groq',
 		baseURL: 'https://api.groq.com/openai/v1',
@@ -79,6 +87,7 @@ export const MODELS = {
 		'meta-llama/llama-3.3-70b-instruct',
 		'deepseek/deepseek-chat',
 	],
+	deftrouter: [PROVIDERS.deftrouter.defaultModel],
 	groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'gemma2-9b-it'],
 	deepseek: ['deepseek-chat', 'deepseek-reasoner'],
 	together: [

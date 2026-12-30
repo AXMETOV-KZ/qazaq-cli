@@ -21,14 +21,16 @@ export function getClient(provider) {
 		);
 	}
 
+	// Keep a dedicated gateway key paired with its own API root.
+	const shared = !preset.scopedConfig;
 	const baseURL =
-		cfgGet(cfg, id, 'baseURL') || cfg.baseURL || process.env.QAZAQ_BASE_URL || preset.baseURL;
+		cfgGet(cfg, id, 'baseURL') || (shared && (cfg.baseURL || process.env.QAZAQ_BASE_URL)) || preset.baseURL;
 
 	const apiKey =
 		cfgGet(cfg, id, 'apiKey') ||
-		cfg.apiKey ||
+		(shared && cfg.apiKey) ||
 		(preset.envKey && process.env[preset.envKey]) ||
-		process.env.QAZAQ_API_KEY;
+		(shared && process.env.QAZAQ_API_KEY);
 
 	const model =
 		cfgGet(cfg, id, 'model') || cfg.model || process.env.QAZAQ_MODEL || preset.defaultModel;
@@ -59,6 +61,7 @@ export function getClient(provider) {
 		baseURL,
 		apiKey: apiKey || 'not-needed',
 		defaultHeaders,
+		...(preset.scopedConfig && { organization: null, project: null }),
 	});
 
 	return {
@@ -96,6 +99,8 @@ export function listModels(providerId) {
 // Провайдер API-сінен нақты қолжетімді модельдер тізімін алу.
 export async function fetchModels(providerId) {
 	const id = providerId || getActiveProviderId();
+	// A mixed-media catalog can include models that cannot take chat messages.
+	if (PROVIDERS[id]?.staticModels) return listModels(id);
 	try {
 		const { client } = getClient(id);
 		const res = await client.models.list();
